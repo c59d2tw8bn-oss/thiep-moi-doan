@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d9effb">
+<title>Thiệp mời sinh nhật Đoàn</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#eaf6fc;
+ color:#245675;
+ font-family:'Be Vietnam Pro',sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.cover{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(ellipse at top,#fff,#d6ebfa);
+ transition:opacity 1s,visibility 1s;
+}
+.cover.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+.caption{
+ font-size:10px;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+.script{
+ font-family:'Great Vibes',Georgia,cursive;
+ font-size:48px;
+ font-weight:400;
+ color:#247eae;
+ margin:15px 0;
+}
+.envelope{
+ position:relative;
+ width:min(85vw,340px);
+ height:220px;
+ margin:65px auto 35px;
+ perspective:1000px;
+}
+.paper{
+ position:absolute;
+ inset:0 15px 25px;
+ background:#fff;
+ padding:25px 10px;
+ text-align:center;
+ border:1px solid #b4d4e8;
+ box-shadow:0 10px 25px #24567522;
+ transition:transform 1.2s;
+}
+.paper h2{font-size:15px}
+.paper .script{font-size:40px}
+.pocket{
+ position:absolute;
+ inset:65px 0 0;
+ background:linear-gradient(145deg,#e0f4ff,#a8d0e7);
+ clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+.flap{
+ position:absolute;
+ top:65px;
+ width:100%;
+ height:100px;
+ background:#b9dced;
+ clip-path:polygon(0 0,100% 0,50% 100%);
+ transform-origin:top;
+ transition:transform .8s;
+}
+.opening .flap{transform:rotateX(180deg)}
+.opening .paper{transform:translateY(-75px)}
+.btn{
+ border:0;
+ border-radius:40px;
+ background:linear-gradient(110deg,#54b8e5,#247cb5);
+ color:#fff;
+ padding:15px 28px;
+ font-size:13px;
+ font-weight:600;
+ box-shadow:0 6px 20px #2377a329;
+}
+main{
+ max-width:550px;
+ margin:auto;
+ overflow:hidden;
+ background:linear-gradient(145deg,#f8fcff,#d9effb,#f8fcff);
+}
+section{
+ padding:55px 25px;
+ text-align:center;
+}
+.hero{
+ min-height:100svh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.number{
+ font-family:Georgia,serif;
+ font-size:clamp(130px,40vw,190px);
+ font-weight:bold;
+ font-style:italic;
+ line-height:1;
+ color:#349bce;
+ text-shadow:3px 5px #b7e0f2,6px 10px #fff;
+}
+p{
+ font-size:13px;
+ line-height:1.9;
+}
+.divider{
+ width:70px;
+ height:1px;
+ background:#8bbbd4;
+ margin:25px auto;
+}
+.light{background:#ffffff70}
+.date{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:20px;
+ margin:30px 0;
+ font-size:11px;
+}
+.date strong{
+ font:65px Georgia,serif;
+ color:#2489bc;
+}
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:6px;
+ max-width:330px;
+ margin:25px auto;
+ font-size:12px;
+}
+.calendar span{padding:10px 0}
+.calendar .selected{
+ background:#258fc7;
+ color:white;
+ border-radius:50%;
+}
+.timeline{
+ text-align:left;
+ max-width:340px;
+ margin:auto;
+}
+.event{
+ display:grid;
+ grid-template-columns:60px 20px 1fr;
+ align-items:center;
+ gap:12px;
+ padding:18px 0;
+ font-size:12px;
+}
+.dot{
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ border:2px solid #5da6cc;
+ background:white;
+}
+.colors{
+ display:flex;
+ justify-content:center;
+ gap:15px;
+}
+.colors span{
+ width:55px;
+ height:55px;
+ border-radius:50%;
+ border:3px solid white;
+ box-shadow:0 2px 10px #0001;
+}
+.countdown{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+.countdown div{
+ background:#ffffffb0;
+ padding:16px 5px;
+ border-radius:12px;
+}
+.countdown b{
+ display:block;
+ font-size:25px;
+ color:#2788b9;
+}
+.countdown small{font-size:10px}
+.album{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.photo{
+ aspect-ratio:4/3;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#acd4e8,#f2fbff);
+ border:5px solid white;
+ font-size:11px;
+ box-shadow:0 4px 15px #24567510;
+}
+form{
+ text-align:left;
+ padding:24px;
+ background:#fff;
+ border-radius:16px;
+ box-shadow:0 8px 30px #24567510;
+}
+label{
+ font-size:11px;
+ font-weight:600;
+}
+input[type=text]{
+ width:100%;
+ border:1px solid #c3dbe8;
+ border-radius:9px;
+ padding:14px;
+ margin:10px 0 20px;
+ background:#f8fcff;
+ font-size:16px;
+ color:#245675;
+}
+.option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:14px;
+ margin:10px 0;
+ background:#eff8fd;
+ border:1px solid #c3dbe8;
+ border-radius:9px;
+ font-size:12px;
+}
+form .btn{
+ width:100%;
+ margin-top:15px;
+}
+.reveal{
+ opacity:0;
+ transform:translateY(30px);
+ transition:opacity .9s,transform .9s;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+.spark{
+ position:absolute;
+ color:#76b7d7;
+ pointer-events:none;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+ from{opacity:.2}
+ to{opacity:.9}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover" id="cover">
+ <div class="caption">Trân trọng kính mời</div>
+
+ <div class="envelope" id="envelope">
+  <div class="paper">
+   <div class="caption">Đoàn TNCS Hồ Chí Minh</div>
+   <div class="script">Thư mời</div>
+   <h2>96 NĂM THÀNH LẬP ĐOÀN</h2>
+   <p>26.03.1931 — 26.03.2027</p>
+  </div>
+  <div class="pocket"></div>
+  <div class="flap"></div>
+ </div>
+
+ <button class="btn" id="openBtn">
+  Chạm để mở thiệp
+ </button>
+ <p>Một lời mời · Một hành trình tuổi trẻ</p>
+</div>
+
+<main id="main" hidden>
+
+<section class="hero">
+ <div class="caption">Đoàn TNCS Hồ Chí Minh</div>
+ <h1 class="script">Mừng sinh nhật Đoàn</h1>
+ <div class="number">96</div>
+ <div class="script">Years</div>
+ <div class="caption">1931 — 2027</div>
+ <div class="divider"></div>
+ <p>TIẾP NỐI TRUYỀN THỐNG<br>
+ VỮNG BƯỚC TƯƠNG LAI</p>
+ <p>Cuộn xuống để khám phá</p>
+ <span style="font-size:28px">↓</span>
+</section>
+
+<section class="light reveal">
+ <h2 class="script">Trân trọng kính mời</h2>
+ <p>Quý đại biểu, quý thầy cô<br>
+ và các bạn đoàn viên</p>
+ <p>Đến tham dự chương trình</p>
+ <h3>LỄ KỶ NIỆM 96 NĂM<br>
+ NGÀY THÀNH LẬP ĐOÀN</h3>
+ <div class="date">
+  <span>THỨ SÁU</span>
+  <strong>26</strong>
+  <span>THÁNG 03</span>
+ </div>
+ <p>08:00 | 26.03.2027</p>
+ <p>Hội trường Đoàn trường</p>
+ <small>Địa điểm minh họa</small>
+</section>
+
+<section class="reveal">
+ <h2 class="script">Save the Date</h2>
+ <p>THÁNG 03 — 2027</p>
+ <div class="calendar" id="calendar"></div>
+</section>
+
+<section class="light reveal">
+ <h2 class="script">Timeline</h2>
+ <div class="timeline">
+  <div class="event">
+   <b>07:30</b><i class="dot"></i>
+   <span>Đón tiếp khách mời</span>
+  </div>
+  <div class="event">
+   <b>08:00</b><i class="dot"></i>
+   <span>Khai mạc chương trình</span>
+  </div>
+  <div class="event">
+   <b>08:30</b><i class="dot"></i>
+   <span>Ôn lại truyền thống Đoàn</span>
+  </div>
+  <div class="event">
+   <b>09:00</b><i class="dot"></i>
+   <span>Giao lưu văn nghệ</span>
+  </div>
+  <div class="event">
+   <b>10:00</b><i class="dot"></i>
+   <span>Chụp ảnh lưu niệm</span>
+  </div>
+ </div>
+</section>
+
+<section class="reveal">
+ <h2 class="script">Dress Code</h2>
+ <div class="colors">
+  <span style="background:#146eb5"></span>
+  <span style="background:#ffffff"></span>
+ </div>
+ <p>Xanh Đoàn — Trắng</p>
+</section>
+
+<section class="light reveal">
+ <h2 class="script">Countdown</h2>
+ <p>Đếm ngược đến ngày gặp mặt</p>
+ <div class="countdown">
+  <div><b id="days">00</b><small>Ngày</small></div>
+  <div><b id="hours">00</b><small>Giờ</small></div>
+  <div><b id="minutes">00</b><small>Phút</small></div>
+  <div><b id="seconds">00</b><small>Giây</small></div>
+ </div>
+</section>
+
+<section class="reveal">
+ <h2 class="script">Celebrations</h2>
+ <div class="album">
+  <div class="photo">Ảnh hoạt động 01</div>
+  <div class="photo">Ảnh hoạt động 02</div>
+  <div class="photo">Ảnh hoạt động 03</div>
+  <div class="photo">Ảnh hoạt động 04</div>
+ </div>
+</section>
+
+<section class="light reveal">
+ <h2 class="script">Thư ngỏ</h2>
+ <p style="text-align:justify">
+ Nhân dịp kỷ niệm ngày thành lập Đoàn
+ TNCS Hồ Chí Minh, Ban tổ chức trân trọng
+ kính mời quý khách đến tham dự chương
+ trình, cùng nhìn lại những dấu ấn của
+ tuổi trẻ và tiếp nối những giá trị
+ truyền thống tốt đẹp.
+ </p>
+ <p style="text-align:justify">
+ Sự hiện diện của quý khách là niềm
+ vinh dự và góp phần tạo nên thành công
+ của chương trình.
+ </p>
+ <p style="text-align:right">
+ Trân trọng,<br>
+ <b>Ban tổ chức</b>
+ </p>
+</section>
+
+<section class="reveal">
+ <h2 class="script">The Album</h2>
+ <div class="album">
+  <div class="photo">Kỷ niệm 01</div>
+  <div class="photo">Kỷ niệm 02</div>
+  <div class="photo">Kỷ niệm 03</div>
+  <div class="photo">Kỷ niệm 04</div>
+  <div class="photo">Kỷ niệm 05</div>
+  <div class="photo">Kỷ niệm 06</div>
+ </div>
+</section>
+
+<section class="light reveal">
+ <h2 class="script">Xác nhận tham dự</h2>
+ <p>Vui lòng xác nhận để Ban tổ chức
+ chuẩn bị đón tiếp chu đáo nhất.</p>
+
+ <form id="rsvp">
+  <label for="fullname">HỌ VÀ TÊN</label>
+  <input type="text" id="fullname"
+   placeholder="Nhập họ và tên" required
+   maxlength="100">
+
+  <label>XÁC NHẬN THAM DỰ</label>
+
+  <label class="option">
+   <input type="radio" name="attendance"
+    value="Sẽ tham dự" required>
+   Sẽ tham dự
+  </label>
+
+  <label class="option">
+   <input type="radio" name="attendance"
+    value="Không thể tham dự">
+   Không thể tham dự
+  </label>
+
+  <button class="btn" type="submit">
+   Gửi xác nhận
+  </button>
+
+  <p id="message" role="status"></p>
+ </form>
+</section>
+
+<section class="reveal">
+ <h2 class="script">See you soon!</h2>
+ <p>Hẹn gặp lại tại chương trình.</p>
+ <div class="divider"></div>
+ <div class="caption">26.03.2027</div>
+ <p style="font-size:10px;opacity:.6">
+ Bản demo · Thông tin chưa chính thức
+ </p>
+</section>
+
+</main>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+document.body.style.overflow = 'hidden';
+
+for(let i=0;i<30;i++){
+ const star=document.createElement('span');
+ star.className='spark';
+ star.textContent=i%2?'✧':'·';
+ star.style.left=Math.random()*95+'%';
+ star.style.top=Math.random()*95+'%';
+ star.style.animationDelay=Math.random()*3+'s';
+ $('cover').appendChild(star);
+}
+
+$('openBtn').addEventListener('click',()=>{
+ $('openBtn').disabled=true;
+ $('envelope').classList.add('opening');
+
+ setTimeout(()=>{
+  $('main').hidden=false;
+  $('cover').classList.add('hide');
+  document.body.style.overflow='';
+  window.scrollTo(0,0);
+  observeSections();
+ },1200);
+});
+
+function observeSections(){
+ if(!('IntersectionObserver' in window)){
+  document.querySelectorAll('.reveal')
+   .forEach(el=>el.classList.add('visible'));
+  return;
+ }
+
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.1});
+
+ document.querySelectorAll('.reveal')
+  .forEach(el=>observer.observe(el));
+}
+
+const calendar=$('calendar');
+
+['T2','T3','T4','T5','T6','T7','CN']
+.forEach(day=>{
+ const el=document.createElement('span');
+ el.textContent=day;
+ calendar.appendChild(el);
+});
+
+for(let i=1;i<=31;i++){
+ const el=document.createElement('span');
+ el.textContent=i;
+ if(i===26)el.className='selected';
+ calendar.appendChild(el);
+}
+
+const eventDate=new Date(
+ '2027-03-26T08:00:00+07:00'
+).getTime();
+
+function countdown(){
+ const t=Math.max(0,
+  Math.floor((eventDate-Date.now())/1000));
+
+ const values={
+  days:Math.floor(t/86400),
+  hours:Math.floor(t/3600)%24,
+  minutes:Math.floor(t/60)%60,
+  seconds:t%60
+ };
+
+ Object.entries(values).forEach(([id,value])=>{
+  $(id).textContent=String(value).padStart(2,'0');
+ });
+}
+
+countdown();
+setInterval(countdown,1000);
+
+$('rsvp').addEventListener('submit',event=>{
+ event.preventDefault();
+
+ const name=$('fullname').value.trim();
+ if(!name)return;
+
+ const data=new FormData(event.target);
+ const attendance=data.get('attendance');
+
+ $('message').textContent=
+  'Cảm ơn '+name+'! '+attendance+
+  '. Đây là xác nhận thử, chưa gửi về Ban tổ chức.';
+});
+</script>
+
+</body>
+</html>
