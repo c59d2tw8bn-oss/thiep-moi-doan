@@ -110,6 +110,12 @@
     }
     .intro-header .eyebrow { margin: 16px 0 5px; letter-spacing: .12em; }
     .intro-header small { font-size: 11px; }
+    .intro-guest {
+      margin-top: clamp(10px, 2svh, 19px);
+      color: #ffe4ad;
+      font: 500 clamp(16px, 4.15vw, 25px)/1.24 var(--serif);
+      text-wrap: balance;
+    }
     .sway {
       position: absolute;
       width: clamp(140px, 36vw, 390px);
@@ -123,6 +129,44 @@
     .sway.left { top: -4%; left: -8%; rotate: 112deg; }
     .sway.right { top: 2%; right: -9%; rotate: 56deg; scale: -1 1; animation-delay: -3s; }
     @keyframes wind { from { transform: rotate(-4deg); } to { transform: rotate(8deg); } }
+    /* Lá rơi phía sau phong thư và giấy mời. Chỉ chạy trong cảnh đang nhìn thấy. */
+    .leaf-sky {
+      --leaf-fall: 100vh;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      container-type: size;
+    }
+    .falling-leaf {
+      position: absolute;
+      top: -26px;
+      left: var(--lane);
+      width: var(--leaf-size);
+      height: auto;
+      color: var(--leaf-color);
+      transform-origin: 48% 58%;
+      opacity: 0;
+      animation: falling-leaf var(--leaf-time) var(--leaf-delay) linear infinite;
+      animation-play-state: paused;
+    }
+    .leaf-sky.in-view .falling-leaf { animation-play-state: running; }
+    .letter-scene .falling-leaf {
+      left: var(--letter-lane);
+      color: var(--letter-leaf-color);
+    }
+    @supports (height: 1cqh) {
+      .leaf-sky { --leaf-fall: 100cqh; }
+    }
+    @keyframes falling-leaf {
+      0% { transform: translate3d(0, 0, 0) rotate(-29deg) rotateY(15deg); opacity: 0; }
+      12% { opacity: .82; }
+      27% { transform: translate3d(var(--breeze), calc(var(--leaf-fall) * .29), 0) rotate(42deg) rotateY(37deg); }
+      54% { transform: translate3d(var(--return-breeze), calc(var(--leaf-fall) * .58), 0) rotate(107deg) rotateY(54deg); }
+      79% { transform: translate3d(var(--breeze), calc(var(--leaf-fall) * .86), 0) rotate(193deg) rotateY(20deg); opacity: .72; }
+      100% { transform: translate3d(var(--return-breeze), calc(var(--leaf-fall) + 44px), 0) rotate(254deg) rotateY(49deg); opacity: 0; }
+    }
     .stage {
       --env-w: clamp(230px, 74vw, 410px);
       --env-h: calc(var(--env-w) * .635);
@@ -592,6 +636,7 @@
       .intro-controls { gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .leaf-sky { display: none; }
       *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
       .js .tree-row.pending .polaroid { opacity: 1; transform: rotate(var(--angle)); }
     }
@@ -600,6 +645,11 @@
 <body>
   <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <g id="drifting-leaf">
+        <path d="M5 23C6 11 15 6 29 3c0 10-1 19-8 24-5 4-11 2-16-1L1 30" fill="currentColor" stroke="#614a2f" stroke-opacity=".42" stroke-linejoin="round"/>
+        <path d="M6 24C14 21 24 11 29 3c0 10-1 19-8 24-5 4-11 2-16-1Z" fill="#fff3b9" opacity=".29"/>
+        <path d="M3 28C13 23 20 15 27 7m-12 14 8-1m-5-2 1-7M9 25l3-8" fill="none" stroke="#fff2b5" stroke-opacity=".70" stroke-width=".65" stroke-linecap="round"/>
+      </g>
       <g id="botany">
         <path d="M12 194C36 150 49 82 134 9M46 126C33 95 14 78 7 45M77 77C99 62 125 62 153 42M53 112C75 105 98 103 124 89" fill="none" stroke="currentColor" stroke-width="1.2"/>
         <g fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width=".75">
@@ -633,10 +683,12 @@
   </svg>
 
   <section id="intro" class="intro ready" aria-label="Phong thư mời" hidden>
+    <div class="leaf-sky" aria-hidden="true"></div>
     <header class="intro-header">
       <img class="brand-logo" alt="Logo tình nguyện do Ban tổ chức cung cấp" width="64" height="64">
       <p class="eyebrow">CLB Thanh niên tình nguyện</p>
       <small>Trường Cao đẳng Nghề Công nghiệp Hà Nội</small>
+      <p class="intro-guest" id="intro-guest" hidden></p>
     </header>
     <svg class="sway left" viewBox="0 0 163 198" aria-hidden="true"><use href="#botany"/></svg>
     <svg class="sway right" viewBox="0 0 163 198" aria-hidden="true"><use href="#botany"/></svg>
@@ -683,6 +735,7 @@
 
   <main id="invitation">
     <section class="letter-scene" aria-label="Nội dung thư mời">
+      <div class="leaf-sky" aria-hidden="true"></div>
       <svg class="vine one" viewBox="0 0 163 198" aria-hidden="true"><use href="#botany"/></svg>
       <svg class="vine two" viewBox="0 0 163 198" aria-hidden="true"><use href="#botany"/></svg>
       <div class="letter-holder">
@@ -837,11 +890,13 @@
       responseTimeout: 18000,
       guests: {
         "cuu-thanh-vien": {
+          cover: "Kính mời anh chị cựu thành viên",
           greeting: "Kính gửi các anh chị cựu thành viên,",
           invitation: "các anh chị trở về chung vui trong chương trình kỷ niệm 14 năm thành lập CLB.",
           presence: "Sự hiện diện của các anh chị là niềm vinh dự và món quà ý nghĩa dành cho CLB."
         },
         "doi-nhom": {
+          cover: "Kính mời các đội, nhóm",
           greeting: "Kính gửi Quý đội, nhóm,",
           invitation: "đại diện Quý đội, nhóm đến chung vui trong chương trình kỷ niệm 14 năm thành lập CLB.",
           presence: "Sự hiện diện của Quý đội, nhóm là niềm vinh dự và món quà ý nghĩa dành cho CLB."
@@ -866,6 +921,9 @@
 
     if (guest) {
       const wording = CONFIG.guests[guest];
+      $("intro-guest").textContent = wording.cover;
+      $("intro-guest").hidden = false;
+      document.title = wording.cover + " · CLB TNTN HNIVC";
       $("salutation").textContent = wording.greeting;
       $("invitation-copy").textContent = CONFIG.organizer + " trân trọng kính mời " + wording.invitation;
       $("presence").textContent = wording.presence;
@@ -2596,53 +2654,136 @@
         report("Đã lưu xác nhận. CLB trân trọng cảm ơn!", "ok");
         form.reset();
         formStarted = Date.now();
-        celebrate();
       } catch {
         report("Chưa xác minh được kết quả gửi. Vui lòng thử lại hoặc nhờ Ban tổ chức kiểm tra.", "error");
+        return;
       } finally {
         clearTimeout(timeout);
         submit.disabled = false;
         submit.textContent = "Gửi xác nhận";
       }
+
+      if (status === "Sẽ tham dự") celebrate();
     });
     submit.disabled = false;
 
+    // Bắn hai chùm giấy từ góc dưới, dùng màu của thiệp và không chặn thao tác chạm.
     function celebrate() {
       if (motion.matches) return;
       const canvas = $("confetti");
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      const width = canvas.width = innerWidth;
-      const height = canvas.height = innerHeight;
-      const colors = ["#dfa955", "#963741", "#e6c884", "#788658", "#f4deb1"];
-      const particles = Array.from({ length: 66 }, (_, i) => ({
-        x: width * (.15 + Math.random() * .7), y: -Math.random() * 180,
-        vy: 2 + Math.random() * 4, vx: (Math.random() - .5) * 2,
-        angle: Math.random() * 7, size: 4 + Math.random() * 5, color: colors[i % colors.length]
-      }));
-      const began = performance.now();
+
       canvas.hidden = false;
+      const { width, height } = canvas.getBoundingClientRect();
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+      const colors = ["#c33f49", "#f5bc57", "#82343c", "#e8cd8e", "#738d5a", "#f7dfc6"];
+      const particles = Array.from({ length: 96 }, (_, i) => {
+        const direction = i % 2 === 0 ? 1 : -1;
+        return {
+          x: direction === 1 ? width * .075 : width * .925,
+          y: height * (.94 + Math.random() * .045),
+          horizontal: direction * Math.min(width, 680) * (.37 + Math.random() * .68),
+          lift: height * (.90 + Math.random() * .55),
+          spin: (Math.random() - .5) * 10,
+          phase: Math.random() * Math.PI * 2,
+          delay: Math.random() * .23,
+          size: 3 + Math.random() * 5,
+          round: i % 7 === 0,
+          color: colors[i % colors.length]
+        };
+      });
+      const duration = 2.65;
+      const began = performance.now();
+
       function paint(now) {
-        const elapsed = now - began;
+        const elapsed = (now - began) / 1000;
         ctx.clearRect(0, 0, width, height);
-        if (elapsed > 1950) {
+        if (elapsed >= duration) {
           canvas.hidden = true;
+          canvas.width = canvas.height = 1;
           return;
         }
-        ctx.globalAlpha = Math.min(1, (1950 - elapsed) / 500);
-        for (const p of particles) {
+
+        ctx.globalAlpha = Math.min(1, (duration - elapsed) / .55);
+        for (const piece of particles) {
+          const t = elapsed - piece.delay;
+          if (t < 0) continue;
+          const x = piece.x + piece.horizontal * (1 - Math.exp(-1.2 * t)) / 1.2
+            + Math.sin(t * 4 + piece.phase) * 11 * t;
+          const y = piece.y - piece.lift * t + height * .61 * t * t;
+          const flutter = .2 + .8 * Math.abs(Math.cos(t * 9 + piece.phase));
           ctx.save();
-          ctx.translate(p.x + p.vx * elapsed / 14, p.y + p.vy * elapsed / 9);
-          ctx.rotate(p.angle + elapsed / 200);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(0, 0, p.size, p.size * 1.5);
+          ctx.translate(x, y);
+          ctx.rotate(piece.phase + piece.spin * t);
+          ctx.fillStyle = piece.color;
+          if (piece.round) {
+            ctx.beginPath();
+            ctx.arc(0, 0, piece.size * .42, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const stripWidth = piece.size * flutter;
+            ctx.fillRect(-stripWidth / 2, -piece.size * .65, stripWidth, piece.size * 1.3);
+          }
           ctx.restore();
         }
         requestAnimationFrame(paint);
       }
+
       requestAnimationFrame(paint);
     }
 
+    // Dùng vài phần tử SVG và CSS để lá không chiếm luồng vẽ của phong thư.
+    function prepareFallingLeaves() {
+      const layers = document.querySelectorAll(".leaf-sky");
+      const leaves = [
+        ["8%", "0%", 19, 12, -2, 19, "#c2b16d", "#efcc83"],
+        ["90%", "95%", 18, 15, -8, -16, "#cdb075", "#e7a953"],
+        ["22%", "2%", 15, 16, -6, 13, "#a9a768", "#edc68b"],
+        ["76%", "94%", 24, 13, -10, -12, "#d0a66c", "#edbf62"],
+        ["42%", "1%", 11, 18, -4, 25, "#a69b5f", "#d9a860"],
+        ["63%", "96%", 14, 14, -3, -23, "#c5bc73", "#f1d396"],
+        ["12%", "4%", 13, 17, -11, 15, "#d1b575", "#dba45a"],
+        ["95%", "93%", 16, 15, -5, -18, "#a1a46e", "#eac889"]
+      ];
+      const observer = "IntersectionObserver" in window
+        ? new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            entry.target.classList.toggle("in-view", entry.isIntersecting);
+          }
+        })
+        : null;
+      for (const layer of layers) {
+        const fragment = document.createDocumentFragment();
+        for (const [lane, letterLane, size, time, delay, breeze, color, letterColor] of leaves) {
+          const leaf = document.createElementNS(svgNS, "svg");
+          const shape = document.createElementNS(svgNS, "use");
+          leaf.setAttribute("class", "falling-leaf");
+          leaf.setAttribute("viewBox", "0 0 32 32");
+          shape.setAttribute("href", "#drifting-leaf");
+          leaf.append(shape);
+          leaf.style.setProperty("--lane", lane);
+          leaf.style.setProperty("--letter-lane", letterLane);
+          leaf.style.setProperty("--leaf-size", size + "px");
+          leaf.style.setProperty("--leaf-time", time + "s");
+          leaf.style.setProperty("--leaf-delay", delay + "s");
+          leaf.style.setProperty("--breeze", breeze + "px");
+          leaf.style.setProperty("--return-breeze", breeze * -.55 + "px");
+          leaf.style.setProperty("--leaf-color", color);
+          leaf.style.setProperty("--letter-leaf-color", letterColor);
+          fragment.append(leaf);
+        }
+        layer.append(fragment);
+        if (observer) observer.observe(layer);
+        else layer.classList.add("in-view");
+      }
+    }
+
+    prepareFallingLeaves();
     document.documentElement.classList.add("js");
     beginFlight();
   </script>
