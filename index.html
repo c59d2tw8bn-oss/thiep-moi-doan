@@ -529,7 +529,6 @@
     #result:empty { min-height: 0; }
     #result[data-state=error] { color: #842529; }
     #result[data-state=ok] { color: #365438; font-weight: 600; }
-    #fallback { justify-self: start; color: var(--wine); text-underline-offset: 3px; font-size: 13px; }
     .privacy { font-size: 11px; color: #5c4735; }
     footer {
       text-align: center;
@@ -768,7 +767,7 @@
           <h2 id="confirm-title">Xác nhận tham dự</h2>
           <div class="rule" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><use href="#diamond"/></svg></div>
         </header>
-        <form id="rsvp">
+        <form id="rsvp" method="post">
           <label class="field">Họ và tên
             <input name="name" autocomplete="name" minlength="2" maxlength="80" required>
           </label>
@@ -782,11 +781,10 @@
           <label class="field">Lời chúc hoặc ghi chú <span class="privacy">(không bắt buộc)</span>
             <textarea name="note" rows="3" maxlength="500"></textarea>
           </label>
-          <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Để trống ô này"></div>
+          <div class="trap" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Để trống ô này"></div>
           <p class="privacy">Thông tin chỉ được dùng để Ban tổ chức chuẩn bị đón tiếp.</p>
-          <button class="action" id="submit" type="submit">Gửi xác nhận</button>
+          <button class="action" id="submit" type="submit" disabled>Gửi xác nhận</button>
           <p id="result" role="status" aria-live="polite"></p>
-          <a id="fallback" target="_blank" rel="noopener noreferrer" hidden>Mở biểu mẫu xác nhận trực tiếp</a>
           <noscript><p>Vui lòng bật JavaScript để gửi xác nhận.</p></noscript>
         </form>
       </div>
@@ -834,7 +832,7 @@
         4/3, 4/3, 1.5, 1500/879, 1.5, 1.5
       ],
       introPhotos: [3, 8, 5, 7, 11],
-      endpoint: "https://script.google.com/macros/s/AKfycbzXE2Xzyy-BqZJIUxqBvVu3NJKnKpadigouzUedEl6PsOR4uoaEoUn-Z-fxlAyZV9w/exec",
+      endpoint: "https://formspree.io/f/mdegqoel",
       minimumFormTime: 3000,
       responseTimeout: 18000,
       guests: {
@@ -2528,20 +2526,10 @@
       }
     });
 
-    // Form: gửi JSON dưới dạng text/plain và chỉ báo thành công khi đọc được ok:true.
-    const fallbackUrl = new URL(CONFIG.endpoint);
-    if (guest) fallbackUrl.searchParams.set("moi", guest);
-    $("fallback").href = fallbackUrl.toString();
+    // Gửi FormData ngay trong thiệp. Chỉ báo thành công khi Formspree xác nhận.
     const result = $("result");
     const submit = $("submit");
-    const formErrors = {
-      invalid: "Vui lòng kiểm tra họ tên và lựa chọn tham dự.",
-      too_fast: "Vui lòng chờ đủ 3 giây từ khi hiện thiệp rồi thử lại.",
-      duplicate: "Hệ thống báo phản hồi trùng. Bạn có thể nhờ Ban tổ chức đối chiếu.",
-      busy: "Hệ thống đang bận. Vui lòng thử lại sau ít giây.",
-      sheet: "Biểu mẫu chưa kết nối được bảng nhận phản hồi.",
-      server: "Máy chủ chưa hoàn tất lưu phản hồi. Vui lòng thử lại sau."
-    };
+    let lastConfirmedResponse = "";
 
     function report(message, state) {
       result.textContent = message;
@@ -2552,57 +2540,72 @@
       event.preventDefault();
       if (submit.disabled) return;
       const fields = new FormData(form);
-      const data = {
-        name: String(fields.get("name") || "").trim(),
-        status: String(fields.get("status") || ""),
-        note: String(fields.get("note") || "").trim(),
-        t: formStarted,
-        website: String(fields.get("website") || "")
-      };
-      if (guest) data.audience = guest;
-      if (data.name.length < 2 || !["Sẽ tham dự", "Không thể tham dự"].includes(data.status)) {
-        report(formErrors.invalid, "error");
+      const name = String(fields.get("name") || "").trim();
+      const status = String(fields.get("status") || "");
+      const note = String(fields.get("note") || "").trim();
+      if (fields.get("_gotcha")) {
+        report("Vui lòng tải lại thiệp rồi thử gửi xác nhận.", "error");
+        return;
+      }
+      if (name.length < 2 || !["Sẽ tham dự", "Không thể tham dự"].includes(status)) {
+        report("Vui lòng kiểm tra họ tên và lựa chọn tham dự.", "error");
         return;
       }
       if (Date.now() - formStarted < CONFIG.minimumFormTime) {
-        report(formErrors.too_fast, "error");
+        report("Vui lòng chờ đủ 3 giây từ khi hiện thiệp rồi thử lại.", "error");
         return;
       }
+
+      const signature = JSON.stringify([name.toLocaleLowerCase("vi-VN").replace(/\s+/g, " "), status, note, guest]);
+      if (signature === lastConfirmedResponse) {
+        report("Xác nhận này đã được gửi trước đó.", "ok");
+        return;
+      }
+
+      fields.set("name", name);
+      fields.set("note", note);
+      if (guest) fields.set("audience", guest);
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), CONFIG.responseTimeout);
       submit.disabled = true;
       submit.textContent = "Đang gửi…";
-      $("fallback").hidden = true;
       report("Đang gửi xác nhận đến Ban tổ chức.", "");
+
       try {
         const response = await fetch(CONFIG.endpoint, {
           method: "POST",
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-          body: JSON.stringify(data),
+          headers: { Accept: "application/json" },
+          body: fields,
           credentials: "omit",
-          redirect: "follow",
+          redirect: "error",
           signal: controller.signal
         });
-        if (!response.ok || !/application\/json/i.test(response.headers.get("content-type") || "")) throw new Error("response");
-        const reply = await response.json();
-        if (reply?.ok === true) {
-          report("Đã lưu xác nhận. CLB trân trọng cảm ơn!", "ok");
-          form.reset();
-          formStarted = Date.now();
-          celebrate();
-        } else {
-          report(formErrors[reply?.error] || "Chưa lưu được xác nhận. Vui lòng thử lại.", "error");
-          $("fallback").hidden = !["sheet", "server"].includes(reply?.error);
+        if (response.status === 429) {
+          report("Bạn gửi quá nhanh hoặc hệ thống đã đạt giới hạn nhận phản hồi. Vui lòng thử lại sau.", "error");
+          return;
         }
+        if (!/application\/json/i.test(response.headers.get("content-type") || "")) throw new Error("response");
+        const reply = await response.json();
+        const confirmed = reply?.ok === true
+          || (reply?.ok !== false && typeof reply?.next === "string" && reply.next.trim() !== "");
+        if (!response.ok || !confirmed || reply?.error || reply?.errors?.length) {
+          report("Hệ thống chưa nhận xác nhận. Vui lòng thử lại hoặc liên hệ Ban tổ chức.", "error");
+          return;
+        }
+        lastConfirmedResponse = signature;
+        report("Đã lưu xác nhận. CLB trân trọng cảm ơn!", "ok");
+        form.reset();
+        formStarted = Date.now();
+        celebrate();
       } catch {
-        report("Chưa xác minh được kết quả gửi. Bạn có thể mở biểu mẫu trực tiếp hoặc nhờ Ban tổ chức kiểm tra.", "error");
-        $("fallback").hidden = false;
+        report("Chưa xác minh được kết quả gửi. Vui lòng thử lại hoặc nhờ Ban tổ chức kiểm tra.", "error");
       } finally {
         clearTimeout(timeout);
         submit.disabled = false;
         submit.textContent = "Gửi xác nhận";
       }
     });
+    submit.disabled = false;
 
     function celebrate() {
       if (motion.matches) return;
