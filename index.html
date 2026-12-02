@@ -571,6 +571,7 @@
     .trap { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     #result { min-height: 1.65em; font-size: 13px; }
     #result:empty { min-height: 0; }
+    #rsvp-direct { color: var(--wine); text-underline-offset: 3px; font-size: 13px; }
     #result[data-state=error] { color: #842529; }
     #result[data-state=ok] { color: #365438; font-weight: 600; }
     .privacy { font-size: 11px; color: #5c4735; }
@@ -1153,6 +1154,7 @@
           <p class="privacy">Thông tin chỉ được dùng để Ban tổ chức chuẩn bị đón tiếp.</p>
           <button class="action" id="submit" type="submit" disabled>Gửi xác nhận</button>
           <p id="result" role="status" aria-live="polite"></p>
+          <a id="rsvp-direct" target="_blank" rel="noopener noreferrer" hidden>Mở biểu mẫu xác nhận trực tiếp</a>
           <noscript><p>Vui lòng bật JavaScript để gửi xác nhận.</p></noscript>
         </form>
         <div class="rsvp-keepsake" id="rsvp-keepsake" hidden>
@@ -1205,7 +1207,7 @@
         4/3, 4/3, 1.5, 1500/879, 1.5, 1.5
       ],
       introPhotos: [3, 8, 5, 7, 11],
-      endpoint: "https://formspree.io/f/mdegqoel",
+      endpoint: "https://script.google.com/macros/s/AKfycbzNvB-xTCtK-DGsf6agJPs6IyiSsPjZJKFUDTo825jm6nwy9UBhUqmaGuYumMGxgxXwig/exec",
       minimumFormTime: 3000,
       responseTimeout: 18000,
       guests: {
@@ -6732,9 +6734,13 @@
       }
     });
 
-    // Gửi FormData ngay trong thiệp. Chỉ báo thành công khi Formspree xác nhận.
+    // Gửi JSON dưới dạng text/plain để Apps Script nhận trực tiếp, rồi đọc kết quả ghi bảng.
     const result = $("result");
     const submit = $("submit");
+    const directForm = $("rsvp-direct");
+    const directUrl = new URL(CONFIG.endpoint);
+    if (guest) directUrl.searchParams.set("moi", guest);
+    directForm.href = directUrl.href;
     let lastConfirmedResponse = "";
 
     function report(message, state) {
@@ -6769,12 +6775,12 @@
         return;
       }
 
-      fields.set("name", name);
-      fields.set("note", note);
-      if (guest) fields.set("audience", guest);
+      const payload = { name, status, note, t: formStarted, website: "" };
+      if (guest) payload.audience = guest;
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), CONFIG.responseTimeout);
       keepsake.hidden = true;
+      directForm.hidden = true;
       submit.disabled = true;
       submit.textContent = "Đang gửi…";
       report("Đang gửi xác nhận đến Ban tổ chức.", "");
@@ -6782,10 +6788,10 @@
       try {
         const response = await fetch(CONFIG.endpoint, {
           method: "POST",
-          headers: { Accept: "application/json" },
-          body: fields,
+          headers: { Accept: "application/json", "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(payload),
           credentials: "omit",
-          redirect: "error",
+          redirect: "follow",
           signal: controller.signal
         });
         if (response.status === 429) {
@@ -6794,10 +6800,15 @@
         }
         if (!/application\/json/i.test(response.headers.get("content-type") || "")) throw new Error("response");
         const reply = await response.json();
-        const confirmed = reply?.ok === true
-          || (reply?.ok !== false && typeof reply?.next === "string" && reply.next.trim() !== "");
-        if (!response.ok || !confirmed || reply?.error || reply?.errors?.length) {
-          report("Hệ thống chưa nhận xác nhận. Vui lòng thử lại hoặc liên hệ Ban tổ chức.", "error");
+        if (!response.ok || reply?.ok !== true || reply.error) {
+          const message = {
+            too_fast: "Vui lòng chờ thêm vài giây rồi gửi lại.",
+            invalid: "Vui lòng kiểm tra thông tin hoặc tải lại thiệp.",
+            busy: "Hệ thống đang bận. Vui lòng thử lại sau ít giây.",
+            sheet: "Chưa kết nối được bảng nhận phản hồi."
+          }[reply?.error];
+          report(message || "Chưa xác nhận được phản hồi. Vui lòng thử lại hoặc liên hệ Ban tổ chức.", "error");
+          directForm.hidden = ["too_fast", "invalid", "busy", "sheet"].includes(reply?.error);
           return;
         }
         lastConfirmedResponse = signature;
@@ -6807,7 +6818,8 @@
         form.reset();
         formStarted = Date.now();
       } catch {
-        report("Chưa xác minh được kết quả gửi. Vui lòng thử lại hoặc nhờ Ban tổ chức kiểm tra.", "error");
+        report("Chưa xác minh được kết quả gửi. Bạn có thể thử lại hoặc mở biểu mẫu trực tiếp.", "error");
+        directForm.hidden = false;
         return;
       } finally {
         clearTimeout(timeout);
