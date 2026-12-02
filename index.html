@@ -842,13 +842,7 @@
       background: #efe2c3;
     }
     .map-stage iframe { display: block; width: 100%; height: clamp(215px, 55vw, 340px); border: 0; }
-    .map-placeholder {
-      display: grid;
-      place-items: center;
-      min-height: clamp(155px, 43vw, 225px);
-      background: var(--grain), repeating-linear-gradient(28deg,transparent 0 30px,#e0cdaa 31px 34px,transparent 35px 64px), repeating-linear-gradient(118deg,#f4e8ca 0 44px,#d8c39a 45px 49px,#f4e8ca 50px 94px);
-    }
-    .map-placeholder .action, .details .action, .rsvp .action { border-radius: 999px; }
+    .details .action, .rsvp .action { border-radius: 999px; }
     .birthday {
       background: none;
       margin: 22px auto 0;
@@ -896,6 +890,29 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .js .memory-finish:not(.assembled) .memory-piece { opacity: 1; transform: none; }
+    }
+    /* Phản hồi chạm và hiện nội dung nhẹ khi cuộn. */
+    footer #club-logo { width: 64px; height: auto; border: 2px solid #f5d396; }
+    #rsvp-team { border-color: #9c7136; }
+    .action:active { transform: scale(.98); }
+    .tap-glow {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      z-index: 25;
+      pointer-events: none;
+      border: 1px solid #ffd998;
+      border-radius: 50%;
+      box-shadow: 0 0 7px #5d20195c, inset 0 0 11px #ffc87b3d;
+    }
+    .scroll-seen { animation: scroll-seen .55s cubic-bezier(.2,.7,.25,1) both; }
+    @keyframes scroll-seen {
+      from { opacity: .48; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .action:active { transform: none; }
+      .tap-glow { display: none; }
     }
   </style>
 </head>
@@ -1086,10 +1103,7 @@
           <div class="map-panel" aria-labelledby="map-title">
             <h3 id="map-title">Chỉ đường</h3>
             <div class="map-stage">
-              <div class="map-placeholder" id="map-placeholder">
-                <button class="action secondary" id="map-load" type="button">Hiện bản đồ</button>
-              </div>
-              <iframe id="map-frame" title="Bản đồ cơ sở 131 Thái Thịnh của HNIVC" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+              <iframe id="map-frame" title="Bản đồ cơ sở 131 Thái Thịnh của HNIVC" src="https://maps.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20Cao%20%C4%91%E1%BA%B3ng%20Ngh%E1%BB%81%20C%C3%B4ng%20nghi%E1%BB%87p%20H%C3%A0%20N%E1%BB%99i%2C%20131%20Th%C3%A1i%20Th%E1%BB%8Bnh%2C%20H%C3%A0%20N%E1%BB%99i&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <a class="action" id="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tr%C6%B0%E1%BB%9Dng%20Cao%20%C4%91%E1%BA%B3ng%20Ngh%E1%BB%81%20C%C3%B4ng%20nghi%E1%BB%87p%20H%C3%A0%20N%E1%BB%99i%2C%20131%20Th%C3%A1i%20Th%E1%BB%8Bnh%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#pin-icon"/></svg> Mở Google Maps
@@ -1137,8 +1151,11 @@
           <div class="rule" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><use href="#diamond"/></svg></div>
         </header>
         <form id="rsvp" method="post">
-          <label class="field">Họ và tên
+          <label class="field"><span id="rsvp-name-label">Họ và tên</span>
             <input name="name" autocomplete="name" minlength="2" maxlength="80" required>
+          </label>
+          <label class="field" id="rsvp-team-field" hidden>Tên đội / CLB
+            <input id="rsvp-team" name="team" minlength="2" maxlength="120" placeholder="Ví dụ: CLB Tình nguyện – Trường A" disabled>
           </label>
           <fieldset>
             <legend>Bạn có thể tham dự?</legend>
@@ -1165,7 +1182,7 @@
       </div>
     </section>
     <footer>
-      <img src="assets/logo.png" id="club-logo" loading="lazy" decoding="async" alt="Logo CLB Thanh niên tình nguyện HNIVC" width="76" height="57">
+      <img class="brand-logo" id="club-logo" loading="lazy" decoding="async" alt="Logo CLB Thanh niên tình nguyện HNIVC" width="64" height="64">
       <p class="script">Trân trọng cảm ơn!</p>
       <p>CLB Thanh niên tình nguyện</p>
       <p class="school">Trường Cao đẳng Nghề Công nghiệp Hà Nội</p>
@@ -1207,13 +1224,13 @@
         4/3, 4/3, 1.5, 1500/879, 1.5, 1.5
       ],
       introPhotos: [3, 8, 5, 7, 11],
-      endpoint: "https://script.google.com/macros/s/AKfycbzNvB-xTCtK-DGsf6agJPs6IyiSsPjZJKFUDTo825jm6nwy9UBhUqmaGuYumMGxgxXwig/exec",
+      endpoint: "https://script.google.com/macros/s/AKfycbxHhwNswcIZ2EJ5la8yk37IwER2TunPekl8msrN9GhSKa8EgeU2ehCHwuWDpjwfRNpEqA/exec",
       minimumFormTime: 3000,
       responseTimeout: 18000,
       guests: {
         "cuu-thanh-vien": {
-          cover: "Kính mời anh chị cựu thành viên",
-          greeting: "Kính gửi các anh chị cựu thành viên,",
+          cover: "Kính mời anh chị cựu",
+          greeting: "Kính gửi các anh chị cựu,",
           invitation: "các anh chị trở về chung vui trong chương trình kỷ niệm 14 năm thành lập CLB.",
           presence: "Sự hiện diện của các anh chị là niềm vinh dự và món quà ý nghĩa dành cho CLB."
         },
@@ -1236,6 +1253,14 @@
     const main = $("invitation");
     const music = $("music");
     const form = $("rsvp");
+    const teamInvite = guest === "doi-nhom";
+    if (teamInvite) {
+      $("rsvp-name-label").textContent = "Họ và tên người đại diện";
+      $("rsvp-team-field").hidden = false;
+      const teamInput = $("rsvp-team");
+      teamInput.disabled = false;
+      teamInput.required = true;
+    }
     const svgNS = "http://www.w3.org/2000/svg";
     let introState = "waiting";
     let introTimer;
@@ -6240,7 +6265,6 @@
       img.addEventListener("load", () => { img.hidden = false; }, { once: true });
       img.src = ART.hand;
     });
-    $("club-logo").addEventListener("error", event => { event.target.hidden = true; });
     music.src = CONFIG.assets + CONFIG.music;
 
     function makePhoto(number, lazy) {
@@ -6425,14 +6449,6 @@
     }
     $("calendar").append(calendarTitle, calendarGrid);
     $("map").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(CONFIG.mapDestination);
-
-    const mapLoad = $("map-load");
-    mapLoad.addEventListener("click", () => {
-      const frame = $("map-frame");
-      frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(CONFIG.mapDestination) + "&z=16&output=embed";
-      frame.hidden = false;
-      $("map-placeholder").hidden = true;
-    }, { once: true });
 
     const countdown = $("countdown");
     const counters = ["Ngày", "Giờ", "Phút", "Giây"].map(label => {
@@ -6756,6 +6772,11 @@
       const name = String(fields.get("name") || "").trim();
       const status = String(fields.get("status") || "");
       const note = String(fields.get("note") || "").trim();
+      const team = teamInvite ? String(fields.get("team") || "").trim() : "";
+      if (teamInvite && team.length < 2) {
+        report("Vui lòng nhập tên đội / CLB.", "error");
+        return;
+      }
       if (fields.get("_gotcha")) {
         report("Vui lòng tải lại thiệp rồi thử gửi xác nhận.", "error");
         return;
@@ -6769,7 +6790,7 @@
         return;
       }
 
-      const signature = JSON.stringify([name.toLocaleLowerCase("vi-VN").replace(/\s+/g, " "), status, note, guest]);
+      const signature = JSON.stringify([name.toLocaleLowerCase("vi-VN").replace(/\s+/g, " "), status, note, guest, team]);
       if (signature === lastConfirmedResponse) {
         report("Xác nhận này đã được gửi trước đó.", "ok");
         return;
@@ -6777,6 +6798,7 @@
 
       const payload = { name, status, note, t: formStarted, website: "" };
       if (guest) payload.audience = guest;
+      if (teamInvite) Object.assign(payload, { team, formVersion: 3 });
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), CONFIG.responseTimeout);
       keepsake.hidden = true;
@@ -6785,7 +6807,19 @@
       submit.textContent = "Đang gửi…";
       report("Đang gửi xác nhận đến Ban tổ chức.", "");
 
+      let canUseDirect = !teamInvite;
       try {
+        if (teamInvite) {
+          const checkUrl = new URL(CONFIG.endpoint);
+          checkUrl.searchParams.set("check", "1");
+          const check = await fetch(checkUrl, { credentials: "omit", cache: "no-store", signal: controller.signal });
+          const state = await check.json();
+          if (!check.ok || state?.version !== 3 || state.ok !== true || state.team !== "ready") {
+            report("Biểu mẫu đội / CLB đang được cập nhật. Vui lòng thử lại sau hoặc liên hệ Ban tổ chức.", "error");
+            return;
+          }
+          canUseDirect = true;
+        }
         const response = await fetch(CONFIG.endpoint, {
           method: "POST",
           headers: { Accept: "application/json", "Content-Type": "text/plain;charset=UTF-8" },
@@ -6800,15 +6834,16 @@
         }
         if (!/application\/json/i.test(response.headers.get("content-type") || "")) throw new Error("response");
         const reply = await response.json();
-        if (!response.ok || reply?.ok !== true || reply.error) {
+        if (!response.ok || reply?.ok !== true || reply.error || (teamInvite && reply.teamStored !== true)) {
           const message = {
+            team: "Vui lòng nhập tên đội / CLB.",
             too_fast: "Vui lòng chờ thêm vài giây rồi gửi lại.",
             invalid: "Vui lòng kiểm tra thông tin hoặc tải lại thiệp.",
             busy: "Hệ thống đang bận. Vui lòng thử lại sau ít giây.",
             sheet: "Chưa kết nối được bảng nhận phản hồi."
           }[reply?.error];
           report(message || "Chưa xác nhận được phản hồi. Vui lòng thử lại hoặc liên hệ Ban tổ chức.", "error");
-          directForm.hidden = ["too_fast", "invalid", "busy", "sheet"].includes(reply?.error);
+          directForm.hidden = !canUseDirect || ["team", "too_fast", "invalid", "busy", "sheet"].includes(reply?.error);
           return;
         }
         lastConfirmedResponse = signature;
@@ -6818,8 +6853,10 @@
         form.reset();
         formStarted = Date.now();
       } catch {
-        report("Chưa xác minh được kết quả gửi. Bạn có thể thử lại hoặc mở biểu mẫu trực tiếp.", "error");
-        directForm.hidden = false;
+        report(canUseDirect
+          ? "Chưa xác minh được kết quả gửi. Bạn có thể thử lại hoặc mở biểu mẫu trực tiếp."
+          : "Chưa kết nối được biểu mẫu đội / CLB. Vui lòng thử lại hoặc liên hệ Ban tổ chức.", "error");
+        directForm.hidden = !canUseDirect;
         return;
       } finally {
         clearTimeout(timeout);
@@ -6948,6 +6985,44 @@
         if (observer) observer.observe(layer);
         else layer.classList.add("in-view");
       }
+    }
+
+    // Chỉ phát vòng sáng khi chạm, không biến thao tác vuốt thành bấm.
+    let touchStart;
+    document.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch" || !event.isPrimary || motion.matches) return;
+      if (event.target.closest("input, textarea, select, label, .viewer")) return;
+      touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }, { passive: true });
+    document.addEventListener("pointercancel", () => { touchStart = undefined; }, { passive: true });
+    document.addEventListener("pointerup", event => {
+      const start = touchStart;
+      touchStart = undefined;
+      if (!start || start.id !== event.pointerId || motion.matches) return;
+      if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 9) return;
+      const glow = document.createElement("span");
+      if (typeof glow.animate !== "function") return;
+      glow.className = "tap-glow";
+      glow.setAttribute("aria-hidden", "true");
+      glow.style.left = event.clientX - 22 + "px";
+      glow.style.top = event.clientY - 22 + "px";
+      document.body.append(glow);
+      const fade = glow.animate([
+        { opacity: .62, transform: "scale(.36)" },
+        { opacity: 0, transform: "scale(1.38)" }
+      ], { duration: 390, easing: "ease-out" });
+      fade.addEventListener("finish", () => glow.remove(), { once: true });
+    }, { passive: true });
+
+    if ("IntersectionObserver" in window && !motion.matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (!motion.matches) entry.target.classList.add("scroll-seen");
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: .12 });
+      document.querySelectorAll(".watch, .map-panel, .section-head").forEach(element => observer.observe(element));
     }
 
     prepareFallingLeaves();
