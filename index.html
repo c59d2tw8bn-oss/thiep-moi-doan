@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#48141b">
+  <meta name="theme-color" content="#061737">
   <meta name="description" content="Thư mời kỷ niệm 14 năm thành lập CLB Thanh niên tình nguyện HNIVC.">
   <title>Thư mời kỷ niệm 14 năm · CLB TNTN HNIVC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #3d2521;
-      --wine: #762e31;
-      --dark: #421c20;
+      --ink: #10274c;
+      --wine: #09447a;
+      --dark: #081e49;
       --gold: #d9b879;
       --paper: #f9f0dc;
       --olive: #687454;
@@ -420,7 +420,7 @@
       transform: translateY(-3px);
       text-shadow: 1px 1px #fdf2d4, 2px 2px #c9a375;
     }
-    .years { font: italic 17px var(--serif); letter-spacing: .13em; color: #70472d; margin-top: 9px; }
+    .years { font: italic 17px var(--serif); letter-spacing: .13em; color: #114674; margin-top: 9px; }
     .sheet .rule { margin: 8px 0; }
     .letter-copy { font-size: clamp(12px, 3.23vw, 14px); line-height: 1.6; }
     .letter-copy p + p { margin-top: 9px; }
@@ -457,7 +457,7 @@
       padding: 70px 0;
       text-align: center;
     }
-    .section-head .eyebrow { margin-bottom: 12px; color: #754726; }
+    .section-head .eyebrow { margin-bottom: 12px; color: #153b64; }
     .section-head .rule { margin: 16px 0 23px; }
     .details-layout { display: grid; align-items: center; gap: 36px; }
     .event-summary { font: 500 22px/1.45 var(--serif); color: var(--wine); }
@@ -578,7 +578,7 @@
     footer {
       text-align: center;
       padding: 46px 52px max(48px, calc(env(safe-area-inset-bottom) + 35px));
-      background: #431f23 var(--grain);
+      background: #061737 var(--grain);
       color: #f8e9cd;
     }
     footer img { width: 76px; margin: 0 auto 15px; border: 1px solid #efc88982; }
@@ -597,11 +597,11 @@
       border-radius: 50%;
       border: 1px solid #d4ac70;
       color: #f7dba3;
-      background: #51242a;
+      background: #06234c;
       box-shadow: 0 4px 13px #2c1d1854;
     }
     .music-toggle[aria-pressed=true] .slash { visibility: hidden; }
-    .sound-msg { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); right: 72px; z-index: 20; background: #51242a; color: #fff3dc; padding: 7px 11px; font-size: 11px; }
+    .sound-msg { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); right: 72px; z-index: 20; background: #06234c; color: #fff3dc; padding: 7px 11px; font-size: 11px; }
     .sound-msg:empty { display: none; }
     .viewer {
       position: fixed;
@@ -609,7 +609,7 @@
       z-index: 30;
       padding: max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));
       display: grid;
-      background: #271b17f7;
+      background: #020c20f5;
       color: #fff7dd;
       touch-action: manipulation;
       grid-template-rows: auto minmax(0,1fr) auto;
@@ -623,7 +623,7 @@
       place-items: center;
       border: 1px solid #ddc08d;
       border-radius: 50%;
-      background: #441e22;
+      background: #06234c;
       color: #fff3d3;
     }
     .viewer .close { justify-self: end; touch-action: manipulation; }
@@ -641,22 +641,23 @@
       *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
       .js .tree-row.pending .polaroid { opacity: 1; transform: rotate(var(--angle)); }
     }
-    /* Mẫu 3. Vải đỏ rượu, giấy kem và mép mạ vàng. */
+    /* Mẫu 3. Vải xanh trầm, giấy kem và mép mạ vàng. */
     :root {
-      --m3-cloth: var(--grain), radial-gradient(ellipse at 49% 16%, #942e32, #691e26 51%, #371016);
-      --m3-stock: var(--grain), radial-gradient(ellipse at 33% 22%, #fff5da, #f2deb1 74%, #dabb80);
+      --m3-cloth: var(--grain), radial-gradient(ellipse at 49% 16%, #0c4781, #092653 51%, #030c25);
+      --m3-stock: var(--grain), radial-gradient(ellipse at 33% 22%, #fffaf1, #fcf6e9 74%, #f5e2c4);
       --m3-line: #b58a4c;
     }
-    body { background: #48141b; }
+    body { background: #061737; }
     .intro { background: var(--m3-cloth); }
     .intro::before {
       background: var(--m3-cover, none) center / cover no-repeat;
+      filter: url("#navy-cover");
     }
-    .intro::after { background: linear-gradient(180deg, transparent 74%, #34091180); }
+    .intro::after { background: linear-gradient(180deg, transparent 74%, #030d2980); }
     .intro-header {
       top: clamp(57px, 10svh, 115px);
       width: min(70%, 450px);
-      color: #583115;
+      color: #0a2551;
       text-shadow: 0 1px #fff1cc;
     }
     .intro-header .brand-logo { width: clamp(30px, 4.5svh, 48px); box-shadow: 0 2px 5px #9e692e44; }
@@ -679,7 +680,7 @@
       max-width: 100%;
       margin: 6px auto 0;
       padding: 3px 8px;
-      color: #64251f;
+      color: #0a2551;
       background: #fff1cdad;
       border-radius: 4px;
       font-size: clamp(13px, 3.3vw, 19px);
@@ -712,15 +713,15 @@
     .flap svg { color: #8c5725; opacity: .51; }
     .cargo { border-color: #b99156; background: var(--grain), #f0d5a4; }
     .cargo::before { background: #f8e5be; }
-    .cargo::after { background: #8f2f35; }
+    .cargo::after { background: #0b4788; }
     .seal {
       top: 57%;
       width: clamp(50px, 15vw, 79px);
       border: 1px solid #e39858;
-      background: radial-gradient(ellipse at 29% 23%,#bb5445,#8a292b 49%,#59171e 80%,#a64837);
-      box-shadow: inset 0 0 0 3px #e388596b, inset 0 0 0 5px #6d2021, 0 4px 6px #5422176b;
+      background: radial-gradient(ellipse at 29% 23%,#1b82b1,#09487f 49%,#041537 80%,#084476);
+      box-shadow: inset 0 0 0 3px #e5cd8666, inset 0 0 0 5px #092453, 0 4px 6px #5422176b;
     }
-    .seal svg { width: 56%; height: auto; color: #60201e; filter: drop-shadow(0 1px 0 #eeac75); }
+    .seal svg { width: 56%; height: auto; color: #edc571; filter: drop-shadow(0 1px 0 #0c2943); }
     .tic-art { height: auto; }
     .stage-tic {
       position: absolute;
@@ -757,7 +758,7 @@
       border: 1px solid #ffeab6;
       border-radius: 999px;
       background: linear-gradient(#fff1c8,#edcb86);
-      color: #46260f;
+      color: #092047;
       box-shadow: inset 0 0 0 2px #bc894b56, 0 5px 18px #3c110dee;
       font: 600 clamp(15px, 4.3vw, 20px)/1.2 var(--serif);
     }
@@ -774,13 +775,13 @@
       position: absolute;
       width: clamp(27px, 7vw, 43px);
       height: auto;
-      color: #8f2d31;
+      color: #0a2551;
       pointer-events: none;
       filter: drop-shadow(0 1px #f5d090);
     }
     .sheet-ornament.first { top: 4px; left: 4px; transform: rotate(-20deg); }
     .sheet-ornament.last { bottom: 4px; right: 4px; transform: rotate(163deg); }
-    .details, .memory, .rsvp { color: #fae6bd; }
+    .details, .memory, .rsvp { color: #fff4d9; }
     .details .section-head .rule, .memory .section-head .rule, .rsvp .section-head .rule { color: #e5bb79; }
     .memory .section-head .eyebrow { color: #f9d58f; }
     .details .wrap, .rsvp .wrap { width: min(100% - 30px, 810px); }
@@ -807,7 +808,7 @@
       justify-content: center;
       margin: 0;
       gap: 0;
-      color: #6e2529;
+      color: #092650;
       font: 500 14px/1.25 var(--serif);
       text-align: center;
     }
@@ -831,6 +832,13 @@
       border-radius: 4px;
     }
     .calendar-portrait { display: block; width: 100%; height: auto; }
+    .calendar-marker {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
     /* Trình đọc màn hình vẫn đọc được lịch dù mặt giấy đã hiện. */
     .illustrated > :is(h3, .calendar-grid) {
       position: absolute;
@@ -867,7 +875,7 @@
     .details-layout { gap: 22px; }
     .detail-actions { margin-top: 14px; }
     .map-panel { margin: 26px auto 0; }
-    .map-panel h3 { color: #702b2c; font-size: clamp(24px, 5.5vw, 31px); }
+    .map-panel h3 { color: #093765; font-size: clamp(24px, 5.5vw, 31px); }
     .map-stage {
       position: relative;
       margin: 14px 0 17px;
@@ -884,7 +892,7 @@
       padding: 35px 18px 60px;
       border-top: 1px solid #b9804b60;
     }
-    .memory .tree-drawing .branch { fill: #b8844d; }
+    .memory .tree-drawing .branch { fill: #dbac60; }
     .memory .polaroid { border: 1px solid #d8b778; }
     .memory-finish {
       position: relative;
@@ -902,7 +910,7 @@
     .rsvp-keepsake { width: min(100%, 370px); margin: 20px auto 0; text-align: center; }
     .rsvp-keepsake h3 { color: var(--wine); font: 400 clamp(33px, 9vw, 52px)/1.12 var(--script); }
     .rsvp-keepsake img { width: min(33vw, 135px); margin: 11px auto; filter: drop-shadow(0 4px 5px #4b240a4d); }
-    .rsvp-keepsake p { color: #73312d; font-family: var(--serif); }
+    .rsvp-keepsake p { color: #0b2e58; font-family: var(--serif); }
     .rsvp-keepsake:not([hidden]) { animation: rise .5s both; }
     @media (min-width: 620px) {
       .intro::before { background-size: auto 118%; }
@@ -917,7 +925,7 @@
       .stage-tic { width: clamp(88px, 31vw, 150px); }
     }
     @media (max-height: 460px) and (orientation: landscape) {
-      .intro-header { top: 13px; color: #fff0ce; text-shadow: 0 2px 4px #43151b; }
+      .intro-header { top: 13px; color: #fff0ce; text-shadow: 0 2px 4px #081736; }
       .intro-header .intro-guest { color: #fff0ce; }
       .intro::before { opacity: .24; }
       .stage { --env-w: clamp(175px, 43vh, 245px); margin-top: 28px; }
@@ -941,7 +949,7 @@
       border: 2px solid #ffe7ac;
       border-radius: 50%;
       background: radial-gradient(circle, #fff3c58c 0%, #ffc36a32 32%, transparent 68%);
-      box-shadow: 0 0 0 1px #843039b3, 0 0 13px #ffb95a, inset 0 0 10px #ffdb8c9c;
+      box-shadow: 0 0 0 1px #0a4273b3, 0 0 13px #ffb95a, inset 0 0 10px #ffdb8c9c;
       animation: tap-bloom .66s ease-out both;
     }
     .tap-glow::before, .tap-glow::after {
@@ -981,6 +989,15 @@
 <body>
   <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <!-- Chuyển màu vải bìa sang xanh, giữ nguyên giấy vàng và logo gốc. -->
+      <filter id="navy-cover" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" result="navy"
+          values=".19 .25 .35 0 -.054
+                  .42 .45 .12 0 -.02
+                  .90 .18 .10 0 .065
+                  5.1 -9.6 4.5 0 -.07"/>
+        <feComposite in="navy" in2="SourceGraphic" operator="over"/>
+      </filter>
       <path id="tic-puzzle" d="M20 20h16c-1-3-2-5-2-8a10 10 0 0 1 20 0c0 3-1 5-2 8h15v14c3-1 5-2 8-2a10 10 0 0 1 0 20c-3 0-5-1-8-2v17H51c1-3 2-5 2-8a9 9 0 0 0-18 0c0 3 1 5 2 8H20V51c-3 1-5 2-8 2a10 10 0 0 1 0-20c3 0 5 1 8 2Z"/>
       <linearGradient id="watch-gold" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
         <stop stop-color="#ffe8a4"/><stop offset=".38" stop-color="#b67c33"/><stop offset=".56" stop-color="#f9d78a"/><stop offset="1" stop-color="#9d6125"/>
@@ -1060,7 +1077,7 @@
         <div class="envelope">
           <div class="env-back"></div>
           <div class="spill" id="spill" aria-hidden="true">
-            <div class="mini-letter">Thư mời<strong>14</strong>26.12.2026</div>
+            <div class="mini-letter">Thư mời<strong>14</strong>27.12.2026</div>
           </div>
           <div class="env-fold left"></div>
           <div class="env-fold right"></div>
@@ -1076,7 +1093,7 @@
       <image class="key-mark" x="31" y="23" width="26" height="26"/>
     </svg>
     <div class="intro-controls">
-      <p class="intro-date">26 · 12 · 2026</p>
+      <p class="intro-date">27 · 12 · 2026</p>
       <button class="action open-label" id="open" type="button" hidden>Chạm để mở thư</button>
       <button class="skip" id="skip" type="button">Bỏ qua cảnh chim bay</button>
     </div>
@@ -1107,7 +1124,7 @@
             <div class="letter-copy">
               <p class="address line" id="salutation" style="--line:4">Kính gửi Quý khách,</p>
               <p class="line" id="invitation-copy" style="--line:5">CLB Thanh niên tình nguyện – Trường Cao đẳng Nghề Công nghiệp Hà Nội trân trọng kính mời Quý khách đến tham dự chương trình kỷ niệm 14 năm thành lập CLB.</p>
-              <p class="line" style="--line:6"><strong>13h00 · Thứ Bảy, 26/12/2026</strong><br>Tòa nhà D</p>
+              <p class="line" style="--line:6"><strong>13h00 · Chủ nhật, 27/12/2026</strong><br>Tòa nhà D</p>
               <p class="line" id="presence" style="--line:7">Sự hiện diện của Quý khách là niềm vinh dự và món quà ý nghĩa dành cho CLB.</p>
               <p class="signoff line" style="--line:8">Trân trọng kính mời!</p>
             </div>
@@ -1134,7 +1151,7 @@
         <div class="details-paper">
           <div class="details-layout">
           <div>
-            <p class="event-summary"><time datetime="2026-12-26T13:00:00+07:00">13h00 · Thứ Bảy<br>26 tháng 12, 2026</time></p>
+            <p class="event-summary"><time datetime="2026-12-27T13:00:00+07:00">13h00 · Chủ nhật<br>27 tháng 12, 2026</time></p>
             <p class="venue"><strong>Tòa nhà D · HNIVC</strong><br>131 Thái Thịnh, phường Đống Đa, Hà Nội</p>
             <div class="detail-actions">
               <button class="action secondary" id="add-calendar" type="button">
@@ -1143,6 +1160,33 @@
             </div>
           </div>
           <div class="calendar" id="calendar" aria-label="Lịch tháng 12 năm 2026"></div>
+          <!-- Mặt lịch in sẵn. Lớp đánh dấu này dùng cùng hệ tọa độ với tờ lịch. -->
+          <template id="december-marker">
+            <svg class="calendar-marker" viewBox="0 0 870 1087" aria-hidden="true">
+              <defs>
+                <radialGradient id="pointer-tip" cx=".32" cy=".26" r=".73">
+                  <stop stop-color="#fff4bd"/>
+                  <stop offset=".52" stop-color="#e2b55f"/>
+                  <stop offset="1" stop-color="#86521e"/>
+                </radialGradient>
+              </defs>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Hòa dấu mực cũ vào màu giấy, giữ chữ số 26. -->
+                <path d="M559.5 778L617.5 611" stroke="#f1e3d3" stroke-width="16" stroke-linecap="butt"/>
+                <path d="M589 591C576 564 623 534 656 549C694 566 663 610 614 607Q596 607 589 591Z"
+                      stroke="#f4e7d8" stroke-width="11"/>
+                <circle cx="618" cy="611" r="8" fill="#f4e7d8"/>
+                <path d="M605 615.7H635" stroke="#927e67" stroke-width="1.1"/>
+                <!-- Ô Chủ nhật và que chỉ từ tay Tích. -->
+                <ellipse cx="729" cy="577" rx="44" ry="30" transform="rotate(-13 729 577)"
+                         stroke="#07467c" stroke-width="3.5"/>
+                <path d="M558 779L712 608" stroke="#492b13" stroke-width="8"/>
+                <path d="M558 779L712 608" stroke="#b88942" stroke-width="5"/>
+                <path d="M557 778L711 607" stroke="#ffe6a3" stroke-width="2.1"/>
+                <circle cx="712" cy="608" r="6.5" fill="url(#pointer-tip)" stroke="#663812" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </template>
         </div>
           <div class="map-panel" aria-labelledby="map-title">
             <h3 id="map-title">Chỉ đường</h3>
@@ -1175,11 +1219,11 @@
           <svg class="memory-puzzle" viewBox="0 0 264 186" role="img" aria-label="Các mảnh ghép tạo thành số 14">
             <g stroke="#eac382" stroke-width="2.3" stroke-linejoin="round">
               <path class="memory-piece" style="--px:-32px;--py:-22px;--pr:-17deg;--pd:0s" fill="#e2ba72" d="M14 15H132V45C160 33 160 71 132 59V93H96C108 65 70 65 82 93H14Z"/>
-              <path class="memory-piece" style="--px:33px;--py:-23px;--pr:14deg;--pd:.1s" fill="#793039" d="M132 15H250V93H214C226 121 188 121 200 93H132V59C160 71 160 33 132 45Z"/>
-              <path class="memory-piece" style="--px:-29px;--py:23px;--pr:17deg;--pd:.2s" fill="#832c35" d="M14 93H82C70 65 108 65 96 93H132V129C104 117 104 155 132 143V171H14Z"/>
+              <path class="memory-piece" style="--px:33px;--py:-23px;--pr:14deg;--pd:.1s" fill="#05345b" d="M132 15H250V93H214C226 121 188 121 200 93H132V59C160 71 160 33 132 45Z"/>
+              <path class="memory-piece" style="--px:-29px;--py:23px;--pr:17deg;--pd:.2s" fill="#0a4273" d="M14 93H82C70 65 108 65 96 93H132V129C104 117 104 155 132 143V171H14Z"/>
               <path class="memory-piece" style="--px:32px;--py:27px;--pr:-14deg;--pd:.3s" fill="#e4bf7e" d="M132 93H200C188 121 226 121 214 93H250V171H132V143C104 155 104 117 132 129Z"/>
             </g>
-            <text x="132" y="116" text-anchor="middle" fill="#ffedc0" stroke="#6d211d" stroke-width="2.2" paint-order="stroke" font-family="Georgia, serif" font-style="italic" font-size="72">14</text>
+            <text x="132" y="116" text-anchor="middle" fill="#ffedc0" stroke="#091d43" stroke-width="2.2" paint-order="stroke" font-family="Georgia, serif" font-style="italic" font-size="72">14</text>
           </svg>
           <img class="tic-art memory-tic" alt="Tích cầm mảnh ghép có logo CLB" decoding="async">
         </div>
@@ -1253,10 +1297,10 @@
 
     // CONFIG — Cập nhật nội dung, phiên bản lời mời, tài nguyên và nơi nhận RSVP.
     const CONFIG = Object.freeze({
-      start: "2026-12-26T13:00:00+07:00",
+      start: "2026-12-27T13:00:00+07:00",
       year: 2026,
       month: 12,
-      day: 26,
+      day: 27,
       title: "Kỷ niệm 14 năm thành lập CLB Thanh niên tình nguyện HNIVC",
       venue: "Tòa nhà D, Trường Cao đẳng Nghề Công nghiệp Hà Nội, 131 Thái Thịnh, Hà Nội",
       mapDestination: "Trường Cao đẳng Nghề Công nghiệp Hà Nội, 131 Thái Thịnh, Hà Nội",
@@ -1264,10 +1308,10 @@
       assets: "assets/",
       music: "music.mp3",
       photoRatios: [
-        1500/844, 1.5, 4/3, 1.5, 603/450, 1500/964, 1.5,
-        4/3, 4/3, 1.5, 1500/879, 1.5, 1.5
+        2560/1441, 2560/1707, 2048/1366, 1222/810, 2048/1366, 2048/1366, 2048/1366,
+        1280/720, 1280/960, 2048/1286, 2048/1367, 2048/1152, 2048/1366, 2048/1367
       ],
-      introPhotos: [3, 8, 5, 7, 11],
+      introPhotos: [1, 2, 3, 4, 5],
       endpoint: "https://script.google.com/macros/s/AKfycbxHhwNswcIZ2EJ5la8yk37IwER2TunPekl8msrN9GhSKa8EgeU2ehCHwuWDpjwfRNpEqA/exec",
       minimumFormTime: 3000,
       responseTimeout: 18000,
@@ -1288,7 +1332,7 @@
     });
 
     const $ = id => document.getElementById(id);
-    const photoPath = number => CONFIG.assets + "anh" + number + ".jpg";
+    const photoPath = number => CONFIG.assets + "anh" + number + ".jpg?v=27122026";
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const params = new URLSearchParams(location.search);
     const requestedGuest = params.get("moi");
@@ -8754,17 +8798,17 @@
     }
     $("calendar").append(calendarTitle, calendarGrid);
     // Nếu đổi sự kiện hoặc ảnh lỗi, hiển thị lịch dựng từ CONFIG.
-    if (CONFIG.start === "2026-12-26T13:00:00+07:00" &&
-        CONFIG.year === 2026 && CONFIG.month === 12 && CONFIG.day === 26 &&
+    if (CONFIG.start === "2026-12-27T13:00:00+07:00" &&
+        CONFIG.year === 2026 && CONFIG.month === 12 && CONFIG.day === 27 &&
         CONFIG.venue.split(",")[0] === "Tòa nhà D") {
       const portrait = new Image();
       portrait.className = "calendar-portrait";
       portrait.alt = "";
-      portrait.width = 1122;
-      portrait.height = 1402;
+      portrait.width = 870;
+      portrait.height = 1087;
       portrait.decoding = "async";
       portrait.onload = () => {
-        $("calendar").append(portrait);
+        $("calendar").append(portrait, $("december-marker").content.cloneNode(true));
         $("calendar").classList.add("illustrated");
       };
       portrait.src = calendarArtwork;
@@ -8824,7 +8868,7 @@
       const stamp = date => new Date(date).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
       const lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HNIVC//Thu moi 14 nam//VI",
-        "CALSCALE:GREGORIAN", "BEGIN:VEVENT", "UID:ky-niem-14-nam-20261226@c59d2tw8bn-oss.github.io",
+        "CALSCALE:GREGORIAN", "BEGIN:VEVENT", "UID:ky-niem-14-nam-20261227@c59d2tw8bn-oss.github.io",
         "DTSTAMP:" + stamp(Date.now()), "DTSTART:" + stamp(start),
         "SUMMARY:" + ical(CONFIG.title), "LOCATION:" + ical(CONFIG.venue), "END:VEVENT", "END:VCALENDAR"
       ];
@@ -8852,7 +8896,7 @@
     const rows = CONFIG.photoRatios.map((ratio, index) => {
       const row = document.createElement("div");
       const view = document.createElement("button");
-      const angle = [-7, 5, -3, 8, 4, -5, -8, 4, -4, 7, 3, -6, -4][index];
+      const angle = [-7, 5, -3, 8, 4, -5, -8, 4, -4, 7, 3, -6, -4, 5][index];
       row.className = "tree-row pending";
       view.className = "polaroid";
       view.type = "button";
@@ -8867,7 +8911,7 @@
     });
 
     function leafClusters(layer, x, y, spread, seed) {
-      const colors = ["#60734a", "#829367", "#526647", "#a49b62", "#a6ad79", "#758658"];
+      const colors = ["#9cd3df", "#e7b563", "#6fb4d6", "#ffdb85", "#deb374", "#3582ad"];
       // Cành con và lá chuyển động cùng nhau quanh điểm gắn lên cây.
       const spray = svg("g", { class: "wind-spray" });
       spray.style.transformOrigin = x + "px " + (y + 6) + "px";
@@ -8905,9 +8949,9 @@
       revealRect = svg("rect", { width, height: 0 });
       defs.append(svg("clipPath", { id: "tree-reveal" }, [revealRect]));
       const bark = svg("linearGradient", { id: "bark" }, [
-        svg("stop", { "stop-color": "#74503a" }),
-        svg("stop", { offset: ".47", "stop-color": "#a78558" }),
-        svg("stop", { offset: "1", "stop-color": "#514233" })
+        svg("stop", { "stop-color": "#967036" }),
+        svg("stop", { offset: ".47", "stop-color": "#e2bf78" }),
+        svg("stop", { offset: "1", "stop-color": "#9e6b2e" })
       ]);
       defs.append(bark);
 
@@ -9213,7 +9257,7 @@
       canvas.height = Math.round(height * scale);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
-      const colors = ["#c33f49", "#f5bc57", "#82343c", "#e8cd8e", "#738d5a", "#f7dfc6"];
+      const colors = ["#00b4d8", "#f5bc57", "#0077b6", "#e8cd8e", "#90e0ef", "#f7dfc6"];
       const particles = Array.from({ length: 96 }, (_, i) => {
         const direction = i % 2 === 0 ? 1 : -1;
         return {
