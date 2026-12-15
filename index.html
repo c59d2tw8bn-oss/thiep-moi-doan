@@ -1307,6 +1307,13 @@
       organizer: "CLB Thanh niên tình nguyện – Trường Cao đẳng Nghề Công nghiệp Hà Nội",
       assets: "assets/",
       music: "music.mp3",
+      // Tên ảnh theo thứ tự trong thư mục assets trên GitHub.
+      photoFiles: [
+        "IMG_6076.jpeg", "IMG_6086.jpeg", "IMG_6088.jpeg", "IMG_6531.jpeg",
+        "IMG_6532.jpeg", "IMG_6534.jpeg", "IMG_6536.jpeg", "IMG_6537.jpeg",
+        "IMG_6538.jpeg", "IMG_6539.jpeg", "IMG_6540.jpeg", "IMG_6541.jpeg",
+        "IMG_6542.jpeg", "IMG_6543.jpeg"
+      ],
       photoRatios: [
         2560/1441, 2560/1707, 2048/1366, 1222/810, 2048/1366, 2048/1366, 2048/1366,
         1280/720, 1280/960, 2048/1286, 2048/1367, 2048/1152, 2048/1366, 2048/1367
@@ -1332,7 +1339,7 @@
     });
 
     const $ = id => document.getElementById(id);
-    const photoPath = number => CONFIG.assets + "anh" + number + ".jpg?v=27122026";
+    const photoPath = number => CONFIG.assets + CONFIG.photoFiles[number - 1];
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const params = new URLSearchParams(location.search);
     const requestedGuest = params.get("moi");
